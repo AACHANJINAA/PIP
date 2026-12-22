@@ -398,3 +398,8 @@ Server/Server/Saved/
 
 # 배포 스크립트 출력 (Tools/Deploy.ps1)
 /Deploy/
+
+# 저작권 때문에 저장소에 올리지 않는 음원 (README 참고)
+Client/Client/Resource/Sound/Monster Hunter Wilds Main Theme.mp3
+Client/Client/Resource/Sound/Monster_Hunter_World_OST_Journey_to_the_Truth.mp3
+Client/Client/Resource/Sound/monster_hunter_ost.mp3
