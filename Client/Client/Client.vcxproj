@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{189c202d-c5cc-4122-8d15-0eb80589150e}</ProjectGuid>
+    <RootNamespace>Client</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Client</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)..\Common;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)..\Jolt\lib\$(Configuration);$(LibraryPath)</LibraryPath>
+    <TargetName>STL_Client</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)..\Common;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)..\Jolt\lib\ReleaseDebugRenderer;$(LibraryPath)</LibraryPath>
+    <TargetName>STL_Client</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>JPH_FLOATING_POINT_EXCEPTIONS_ENABLED;JPH_DEBUG_RENDERER;JPH_PROFILE_ENABLED;JPH_OBJECT_STREAM;JPH_USE_AVX2;JPH_USE_AVX;JPH_USE_SSE4_1;JPH_USE_SSE4_2;JPH_USE_LZCNT;JPH_USE_TZCNT;JPH_USE_F16C;JPH_USE_FMADD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <AdditionalIncludeDirectories>$(SolutionDir)Fmod\inc;$(ProjectDir)imgui;$(SolutionDir)..\Jolt;$(ProjectDir)ThirdParty\lua-5.4.2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>Jolt.lib;lua54.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)Fmod\lib;$(SolutionDir)..\Jolt\lib\$(Configuration);$(ProjectDir)ThirdParty\lua-5.4.2;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y /D "$(ProjectDir)ThirdParty\lua-5.4.2\lua54.dll" "$(OutDir)"</Command>
+      <Message>Lua DLL을 실행 파일 폴더로 복사</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;JPH_FLOATING_POINT_EXCEPTIONS_ENABLED;JPH_DEBUG_RENDERER;JPH_PROFILE_ENABLED;JPH_OBJECT_STREAM;JPH_USE_AVX2;JPH_USE_AVX;JPH_USE_SSE4_1;JPH_USE_SSE4_2;JPH_USE_LZCNT;JPH_USE_TZCNT;JPH_USE_F16C;JPH_USE_FMADD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SolutionDir)Fmod\inc;$(ProjectDir)imgui;$(SolutionDir)..\Jolt;$(ProjectDir)ThirdParty\lua-5.4.2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>Jolt.lib;lua54.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)Fmod\lib;$(SolutionDir)..\Jolt\lib\ReleaseDebugRenderer;$(ProjectDir)ThirdParty\lua-5.4.2;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y /D "$(ProjectDir)ThirdParty\lua-5.4.2\lua54.dll" "$(OutDir)"</Command>
+      <Message>Lua DLL을 실행 파일 폴더로 복사</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Common\ECS\Entity.h" />
+    <ClInclude Include="..\..\Common\ECS\Pool.h" />
+    <ClInclude Include="..\..\Common\ECS\Registry.h" />
+    <ClInclude Include="..\..\Common\ECS\TypeId.h" />
+    <ClInclude Include="VfxManager.h" />
+    <ClInclude Include="VfxPresetLibrary.h" />
+    <ClInclude Include="DebugPanel.h" />
+    <ClInclude Include="ParticleBillboardShader.h" />
+    <ClInclude Include="ParticleSystemSettings.h" />
+    <ClInclude Include="GatherParticleComponent.h" />
+    <ClInclude Include="LuaUtil.h" />
+    <ClInclude Include="..\..\Common\JoltHelper.h" />
+    <ClInclude Include="..\..\Common\json.hpp" />
+    <ClInclude Include="..\..\Common\Packet.h" />
+    <ClInclude Include="..\..\Common\PacketStream.h" />
+    <ClInclude Include="..\..\Common\PathManager.h" />
+    <ClInclude Include="..\..\Common\TerrainData.h" />
+    <ClInclude Include="..\..\Common\Vector3.h" />
+    <ClInclude Include="AnimationComponent.h" />
+    <ClInclude Include="HitReactionComponent.h" />
+    <ClInclude Include="BehaviorTree.h" />
+    <ClInclude Include="Behavior.h" />
+    <ClInclude Include="BoardCubeScript.h" />
+    <ClInclude Include="Boss_Scene.h" />
+    <ClInclude Include="CameraComponent.h" />
+    <ClInclude Include="ColiderComponent.h" />
+    <ClInclude Include="Component.h" />
+    <ClInclude Include="DDSTextureLoader12.h" />
+    <ClInclude Include="DebugDrawManager.h" />
+    <ClInclude Include="DebugShader.h" />
+    <ClInclude Include="DefaultObjectShader.h" />
+    <ClInclude Include="DescriptorManager.h" />
+    <ClInclude Include="FoliageRenderComponent.h" />
+    <ClInclude Include="FreeCameraScript.h" />
+    <ClInclude Include="GlbShader.h" />
+    <ClInclude Include="GltfShader.h" />
+    <ClInclude Include="GltfSkinnedShader.h" />
+    <ClInclude Include="GltfTestScript.h" />
+    <ClInclude Include="ImGuiManager.h" />
+    <ClInclude Include="imgui\imconfig.h" />
+    <ClInclude Include="imgui\imgui.h" />
+    <ClInclude Include="imgui\ImGuizmo.h" />
+    <ClInclude Include="imgui\imgui_impl_dx12.h" />
+    <ClInclude Include="imgui\imgui_impl_win32.h" />
+    <ClInclude Include="imgui\imgui_internal.h" />
+    <ClInclude Include="imgui\imstb_rectpack.h" />
+    <ClInclude Include="imgui\imstb_textedit.h" />
+    <ClInclude Include="imgui\imstb_truetype.h" />
+    <ClInclude Include="INetSync.h" />
+    <ClInclude Include="InputManager.h" />
+    <ClInclude Include="InstancedRenderComponent.h" />
+    <ClInclude Include="InstanceglTFShader.h" />
+    <ClInclude Include="JoltSetup.h" />
+    <ClInclude Include="LayerManager.h" />
+    <ClInclude Include="LeverScript.h" />
+    <ClInclude Include="LightManager.h" />
+    <ClInclude Include="LinearAllocator.h" />
+    <ClInclude Include="LongswordScript.h" />
+    <ClInclude Include="main.h" />
+    <ClInclude Include="MainPlayerScript.h" />
+    <ClInclude Include="Chess_Scene.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="Main_Scene.h" />
+    <ClInclude Include="MinimapManager.h" />
+    <ClInclude Include="MinimapShader.h" />
+    <ClInclude Include="MonsterHPComponent.h" />
+    <ClInclude Include="MonsterHPUIRenderComponent.h" />
+    <ClInclude Include="MonsterHPUIShader.h" />
+    <ClInclude Include="NetworkManager.h" />
+    <ClInclude Include="ServerClock.h" />
+    <ClInclude Include="SnapshotBuffer.h" />
+    <ClInclude Include="FreeCamera.h" />
+    <ClInclude Include="GameFramework.h" />
+    <ClInclude Include="GameObject.h" />
+    <ClInclude Include="Mesh.h" />
+    <ClInclude Include="NPCScript.h" />
+    <ClInclude Include="Object.h" />
+    <ClInclude Include="ObjectManager.h" />
+    <ClInclude Include="OcclusionManager.h" />
+    <ClInclude Include="OcclusionQueryShader.h" />
+    <ClInclude Include="OtherPlayerScript.h" />
+    <ClInclude Include="ParticleRenderComponent.h" />
+    <ClInclude Include="ParticleShader.h" />
+    <ClInclude Include="ParticleSystemComponent.h" />
+    <ClInclude Include="PhysicsCharacterControllerComponent.h" />
+    <ClInclude Include="PhysicsColliderComponent.h" />
+    <ClInclude Include="PhysicsDebugCapture.h" />
+    <ClInclude Include="PhysicsManager.h" />
+    <ClInclude Include="PlayerShader.h" />
+    <ClInclude Include="BillboardUIShader.h" />
+    <ClInclude Include="BillboardUIRenderComponent.h" />
+    <ClInclude Include="QuestNPCScript.h" />
+    <ClInclude Include="ReadFBXMesh.h" />
+    <ClInclude Include="ReadGLBMesh.h" />
+    <ClInclude Include="ReadGLTFMesh.h" />
+    <ClInclude Include="ReadOBJMesh.h" />
+    <ClInclude Include="RenderComponent.h" />
+    <ClInclude Include="Renderer.h" />
+    <ClInclude Include="ReplicationSystem.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="resource1.h" />
+    <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="RootSignature.h" />
+    <ClInclude Include="Scene.h" />
+    <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="ScriptComponent.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShadowDepthShader.h" />
+    <ClInclude Include="ShadowDepthSkinnedShader.h" />
+    <ClInclude Include="ShadowManager.h" />
+    <ClInclude Include="SkyboxMesh.h" />
+    <ClInclude Include="SkyboxRenderComponent.h" />
+    <ClInclude Include="SkyboxShader.h" />
+    <ClInclude Include="SocketComponenet.h" />
+    <ClInclude Include="SoundManager.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="DamageTextManager.h" />
+    <ClInclude Include="TainerScript.h" />
+    <ClInclude Include="TargetingComponent.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="TerrainLoader.h" />
+    <ClInclude Include="TerrainRenderComponent.h" />
+    <ClInclude Include="TerrainShader.h" />
+    <ClInclude Include="TimerManager.h" />
+    <ClInclude Include="Title_Scene.h" />
+    <ClInclude Include="ToolCameraScript.h" />
+    <ClInclude Include="Tool_Scene.h" />
+    <ClInclude Include="TransformComponent.h" />
+    <ClInclude Include="UIFrameRenderComponent.h" />
+    <ClInclude Include="UIFrameShader.h" />
+    <ClInclude Include="UIManager.h" />
+    <ClInclude Include="UIRenderComponent.h" />
+    <ClInclude Include="UIShader.h" />
+    <ClInclude Include="WeaponScript.h" />
+    <ClInclude Include="WICTextureLoader12.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="VfxManager.cpp" />
+    <ClCompile Include="VfxPresetLibrary.cpp" />
+    <ClCompile Include="DebugPanel.cpp" />
+    <ClCompile Include="ParticleBillboardShader.cpp" />
+    <ClCompile Include="GatherParticleComponent.cpp" />
+    <ClCompile Include="LuaUtil.cpp" />
+    <ClCompile Include="AnimationComponent.cpp" />
+    <ClCompile Include="HitReactionComponent.cpp" />
+    <ClCompile Include="BehaviorTree.cpp" />
+    <ClCompile Include="Behavior.cpp" />
+    <ClCompile Include="BoardCubeScript.cpp" />
+    <ClCompile Include="Boss_Scene.cpp" />
+    <ClCompile Include="CameraComponent.cpp" />
+    <ClCompile Include="ColiderComponent.cpp" />
+    <ClCompile Include="Component.cpp" />
+    <ClCompile Include="DDSTextureLoader12.cpp" />
+    <ClCompile Include="DebugDrawManager.cpp" />
+    <ClCompile Include="DebugShader.cpp" />
+    <ClCompile Include="DefaultObjectShader.cpp" />
+    <ClCompile Include="DescriptorManager.cpp" />
+    <ClCompile Include="FoliageRenderComponent.cpp" />
+    <ClCompile Include="FreeCameraScript.cpp" />
+    <ClCompile Include="GltfShader.cpp" />
+    <ClCompile Include="GltfSkinnedShader.cpp" />
+    <ClCompile Include="GltfTestScript.cpp" />
+    <ClCompile Include="ImGuiManager.cpp" />
+    <ClCompile Include="imgui\imgui.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="imgui\ImGuizmo.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="imgui\imgui_demo.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="imgui\imgui_draw.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="imgui\imgui_impl_dx12.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="imgui\imgui_impl_win32.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="imgui\imgui_tables.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="imgui\imgui_widgets.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="INetSync.cpp" />
+    <ClCompile Include="InstancedRenderComponent.cpp" />
+    <ClCompile Include="LayerManager.cpp" />
+    <ClCompile Include="LeverScript.cpp" />
+    <ClCompile Include="LightManager.cpp" />
+    <ClCompile Include="LinearAllocator.cpp" />
+    <ClCompile Include="LongswordScript.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="GlbShader.cpp" />
+    <ClCompile Include="InputManager.cpp" />
+    <ClCompile Include="MainPlayerScript.cpp" />
+    <ClCompile Include="Chess_Scene.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="Main_Scene.cpp" />
+    <ClCompile Include="MinimapManager.cpp" />
+    <ClCompile Include="MinimapShader.cpp" />
+    <ClCompile Include="MonsterHPComponent.cpp" />
+    <ClCompile Include="MonsterHPUIRenderComponent.cpp" />
+    <ClCompile Include="MonsterHPUIShader.cpp" />
+    <ClCompile Include="NetworkManager.cpp" />
+    <ClCompile Include="ServerClock.cpp" />
+    <ClCompile Include="SnapshotBuffer.cpp" />
+    <ClCompile Include="FreeCamera.cpp" />
+    <ClCompile Include="GameFramework.cpp" />
+    <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="Mesh.cpp" />
+    <ClCompile Include="NPCScript.cpp" />
+    <ClCompile Include="Object.cpp" />
+    <ClCompile Include="ObjectManager.cpp" />
+    <ClCompile Include="OcclusionManager.cpp" />
+    <ClCompile Include="OcclusionQueryShader.cpp" />
+    <ClCompile Include="OtherPlayerScript.cpp" />
+    <ClCompile Include="ParticleRenderComponent.cpp" />
+    <ClCompile Include="ParticleShader.cpp" />
+    <ClCompile Include="ParticleSystemComponent.cpp" />
+    <ClCompile Include="PhysicsCharacterControllerComponent.cpp" />
+    <ClCompile Include="PhysicsColliderComponent.cpp" />
+    <ClCompile Include="PhysicsDebugCapture.cpp" />
+    <ClCompile Include="PhysicsManager.cpp" />
+    <ClCompile Include="PlayerShader.cpp" />
+    <ClCompile Include="BillboardUIShader.cpp" />
+    <ClCompile Include="BillboardUIRenderComponent.cpp" />
+    <ClCompile Include="QuestNPCScript.cpp" />
+    <ClCompile Include="ReadFBXMesh.cpp" />
+    <ClCompile Include="ReadGLBMesh.cpp" />
+    <ClCompile Include="ReadGLTFMesh.cpp" />
+    <ClCompile Include="ReadOBJMesh.cpp" />
+    <ClCompile Include="RenderComponent.cpp" />
+    <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="ReplicationSystem.cpp" />
+    <ClCompile Include="ResourceManager.cpp" />
+    <ClCompile Include="RootSignature.cpp" />
+    <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="ScriptComponent.cpp" />
+    <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="ShadowDepthShader.cpp" />
+    <ClCompile Include="ShadowDepthSkinnedShader.cpp" />
+    <ClCompile Include="ShadowManager.cpp" />
+    <ClCompile Include="SkyboxMesh.cpp" />
+    <ClCompile Include="SkyboxRenderComponent.cpp" />
+    <ClCompile Include="SkyboxShader.cpp" />
+    <ClCompile Include="SocketComponenet.cpp" />
+    <ClCompile Include="SoundManager.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="TainerScript.cpp" />
+    <ClCompile Include="TargetingComponent.cpp" />
+    <ClCompile Include="TerrainLoader.cpp" />
+    <ClCompile Include="TerrainRenderComponent.cpp" />
+    <ClCompile Include="TerrainShader.cpp" />
+    <ClCompile Include="TimerManager.cpp" />
+    <ClCompile Include="DamageTextManager.cpp" />
+    <ClCompile Include="Title_Scene.cpp" />
+    <ClCompile Include="ToolCameraScript.cpp" />
+    <ClCompile Include="Tool_Scene.cpp" />
+    <ClCompile Include="TransformComponent.cpp" />
+    <ClCompile Include="UIFrameRenderComponent.cpp" />
+    <ClCompile Include="UIFrameShader.cpp" />
+    <ClCompile Include="UIManager.cpp" />
+    <ClCompile Include="UIRenderComponent.cpp" />
+    <ClCompile Include="UIShader.cpp" />
+    <ClCompile Include="Shaders\UI_Frame_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="WeaponScript.cpp" />
+    <ClCompile Include="WICTextureLoader12.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Chess_Client.rc" />
+    <ResourceCompile Include="Resource.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Chess_Client.ico" />
+    <Image Include="small.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Shaders\Gltf_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Resource\Vfx\VfxPresets.lua" />
+    <None Include="QuestData.lua" />
+    <None Include="Shaders\Shaders.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <FileType>Document</FileType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Shaders\GLB_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <FileType>Document</FileType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Shaders\Debug.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Shaders\Gltf_Skinned_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <None Include="Shaders\IBL.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <FileType>Document</FileType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <FxCompile Include="Shaders\Light.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <None Include="Shaders\Monster_HP_Shader.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4.0</ShaderModel>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <FileType>Document</FileType>
+    </None>
+    <None Include="Shaders\BillboardUI_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <FxCompile Include="Shaders\Minimap_shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\OcclusionQuery.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Particle_Common.hlsli">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Particle_Emit_CS.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Particle_Update_CS.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Particle_Billboard.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Particle_CS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Particle_Draw.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Shadow_Depth.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Shadow_Depth_Skinned.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Shadow_Sample.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Skybox_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shaders\Terrain_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <None Include="Shaders\UI_Shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <FileType>Document</FileType>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\AssimpCpp.5.0.1.6\build\native\AssimpCpp.targets" Condition="Exists('..\packages\AssimpCpp.5.0.1.6\build\native\AssimpCpp.targets')" />
+    <Import Project="..\packages\directxtex_desktop_win10.2025.7.10.1\build\native\directxtex_desktop_win10.targets" Condition="Exists('..\packages\directxtex_desktop_win10.2025.7.10.1\build\native\directxtex_desktop_win10.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>???꾨줈?앺듃????而댄벂?곗뿉 ?녿뒗 NuGet ?⑦궎吏瑜?李몄“?⑸땲?? ?대떦 ?⑦궎吏瑜??ㅼ슫濡쒕뱶?섎젮硫?NuGet ?⑦궎吏 蹂듭썝???ъ슜?섏떗?쒖삤. ?먯꽭???댁슜? http://go.microsoft.com/fwlink/?LinkID=322105瑜?李몄“?섏떗?쒖삤. ?꾨씫???뚯씪? {0}?낅땲??</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\AssimpCpp.5.0.1.6\build\native\AssimpCpp.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\AssimpCpp.5.0.1.6\build\native\AssimpCpp.targets'))" />
+    <Error Condition="!Exists('..\packages\directxtex_desktop_win10.2025.7.10.1\build\native\directxtex_desktop_win10.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\directxtex_desktop_win10.2025.7.10.1\build\native\directxtex_desktop_win10.targets'))" />
+  </Target>
+</Project>
